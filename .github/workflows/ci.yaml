@@ -21,7 +21,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -r application/requirements.txt
+          pip install -r applications/requirements.txt
 
       - name: Build docker image
         run: |
