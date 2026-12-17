@@ -1,0 +1,31 @@
+name: Application CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
+
+      - name: setup python
+        uses: actions/setup-python@v7
+        with: 
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install -r application/requirements.txt
+
+      - name: Build docker image
+        run: |
+          docker build -t ecommerce-app:latest ./application/Dockerfile
+
+      - name: Verify image
+        run: docker images
