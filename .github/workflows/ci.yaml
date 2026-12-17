@@ -25,7 +25,7 @@ jobs:
 
       - name: Build docker image
         run: |
-          docker build -t ecommerce-app:latest ./applications/Dockerfile
+          docker build -t ecommerce-app:latest ./applications
 
       - name: Verify image
         run: docker images
